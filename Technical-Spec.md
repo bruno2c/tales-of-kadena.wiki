@@ -20,4 +20,32 @@
     * Sum of skill points could not be greater than the max allowed
   * Save to the database
 
+# Battle
+
+* Player listener
+  * Reads the event
+  * Save the player_id in the database
+    * Status IDLE
+
+* Search for a battle
+  * Check the player status
+    * If status is SEARCHING_BATTLE, does nothing
+    * if status is IDLE, change to SEARCHING_BATTLE
+  * Search for other player with status SEARCHING_BATTLE
+    * Time limit: 30 seconds
+  * If a player is found
+    * Register the pair in the database
+    * Change status of both player to IN_BATTLE
+    * Create a battle
+    * Returns battle_id
+  * If no player is found
+    * Change status to IDLE
+    * Returns an error
+
+* Start battle
+  * Receives
+    * battle_id
+  * Fetch active characters of both players
+  * Save the chars in the database
+  * Return all the chars information
 
