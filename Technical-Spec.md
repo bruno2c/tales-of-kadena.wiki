@@ -29,7 +29,7 @@
   * Save the player_id in the database
     * Status IDLE
 
-* Search for a battle
+* Search battle
   * Check the player status
     * If status is SEARCHING_BATTLE, does nothing
     * if status is IDLE, change to SEARCHING_BATTLE
@@ -54,7 +54,7 @@
   * Change status of battle to IN_PROGRESS
   * Return all the chars information
 
-* Action
+* Register Turn
   * Receives
     * battle_id
     * source_char_id
