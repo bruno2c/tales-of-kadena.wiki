@@ -39,5 +39,5 @@ Represents one of the avatars of an user. A user could have one or many characte
     - Defend
       - Increase the defense of that char for one turn
     - Run
-      - There is a % of chance to run of the battle
+      - There is a % of chance to run from the battle
 
