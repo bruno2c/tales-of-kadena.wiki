@@ -7,6 +7,8 @@
   * Save to the database
   * Emit event
 
+* Update Scoreboard
+
 # Character
 
 * Player listener
@@ -37,6 +39,7 @@
     * Register the pair in the database
     * Change status of both player to IN_BATTLE
     * Create a battle
+      * Status CREATED
     * Returns battle_id
   * If no player is found
     * Change status to IDLE
@@ -47,5 +50,27 @@
     * battle_id
   * Fetch active characters of both players
   * Save the chars in the database
+  * Determine who is going to have act in the first turn
+  * Change status of battle to IN_PROGRESS
   * Return all the chars information
 
+* Action
+  * Receives
+    * battle_id
+    * source_char_id
+    * action
+    * target_char_id
+  * Verify if it is the source char turn
+    * If it is not, returns an error
+  * Execute the requested action
+  * Returns the refreshed chars (source + target)
+    * HP, stats, etc
+
+* End Battle
+  * Receives
+    * battle_id
+  * Verify if all the chars of one of the sides are with 0 HP
+  * The side who has alive chars win
+  * Change status of players to IDLE
+  * Change status of the battle to FINISHED
+  * Call the service Player.UpdateScoreboard
