@@ -22,6 +22,10 @@
     * Sum of skill points could not be greater than the max allowed
   * Save to the database
 
+* Get chars
+  * Receives a player_id
+  * Returns the active chars of that player
+
 # Battle
 
 * Player listener
