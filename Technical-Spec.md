@@ -7,14 +7,6 @@
   * Save to the database
   * Emit event
 
-* Update Scoreboard
-
-# Character
-
-* Player listener
-  * Reads the event
-  * Save the player_id in the database
-
 * Create char
   * Validation:
     * All the fields must be filled
@@ -25,6 +17,8 @@
 * Get chars
   * Receives a player_id
   * Returns the active chars of that player
+
+* Update Scoreboard
 
 # Battle
 
